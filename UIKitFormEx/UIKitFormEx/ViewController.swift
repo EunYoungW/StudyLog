@@ -9,6 +9,7 @@ import UIKit
 
 class ViewController: UIViewController, UITextFieldDelegate {
   @IBOutlet weak var profileImageView: UIImageView!
+  @IBOutlet weak var backgroundImageView: UIImageView!
   @IBOutlet weak var nameTextField: UITextField!
   @IBOutlet weak var emailTextField: UITextField!
   @IBOutlet weak var passwordTextField: UITextField!
@@ -20,29 +21,25 @@ class ViewController: UIViewController, UITextFieldDelegate {
   @IBOutlet weak var signUpButton: UIButton!
   
   
+  
   override func viewDidLoad() {
     super.viewDidLoad()
     setupUI()
-    
-    // Segmented 선택지 변경
-    genderSegmentedControl.removeAllSegments()
-    genderSegmentedControl.insertSegment(withTitle: "남자", at: 0, animated: false)
-    genderSegmentedControl.insertSegment(withTitle: "여자", at: 1, animated: false)
-    
-    genderSegmentedControl.selectedSegmentIndex = 0
-    genderSegmentedControl.addTarget(self, action: #selector(segmentChanged), for: .valueChanged)
   }
   
   func setupUI() {
-    profileImageView.layer.cornerRadius = 50
+    passwordStrengthLabel.text = "비밀번호 강도"
+    passwordStrengthLabel.textColor = .label
+    // 이미지 설정
+    profileImageView.image = UIImage(systemName: "person.crop.circle")
+    profileImageView.layer.cornerRadius = profileImageView.frame.width / 2
     profileImageView.clipsToBounds = true
     profileImageView.layer.borderWidth = 2
-    profileImageView.layer.borderColor = UIColor.systemGray4.cgColor
-    profileImageView.isUserInteractionEnabled = true
-    
+    profileImageView.layer.borderColor = UIColor.white.cgColor
+  
     profileImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(selectProfileImage)))
     
-    // 텍스트필드 설정
+    // 텍스트 필드 설정
     [nameTextField,emailTextField,passwordTextField].forEach{
       textField in
       textField?.delegate = self
@@ -55,15 +52,26 @@ class ViewController: UIViewController, UITextFieldDelegate {
     
     passwordTextField.addTarget(self, action: #selector(passwordChanged), for: .editingChanged)
     
+    // 슬라이더 설정
     ageSlider.minimumValue = 18
     ageSlider.maximumValue = 100
     ageSlider.value = 25
     ageSlider.addTarget(self, action: #selector(ageSliderChanged), for: .valueChanged)
     updateAgeLabel()
     
+    // Segmented 선택지 변경
+    genderSegmentedControl.removeAllSegments()
+    genderSegmentedControl.insertSegment(withTitle: "남자", at: 0, animated: false)
+    genderSegmentedControl.insertSegment(withTitle: "여자", at: 1, animated: false)
+    
+    genderSegmentedControl.selectedSegmentIndex = 0
+    genderSegmentedControl.addTarget(self, action: #selector(segmentChanged), for: .valueChanged)
+    
+    // 버튼 설정
     signUpButton.layer.cornerRadius = 10
     signUpButton.isEnabled = false
     signUpButton.alpha = 0.6 //?
+    signUpButton.setTitle("완료", for: .normal)
     signUpButton.layer.shadowColor = UIColor.black.cgColor
     signUpButton.layer.shadowOpacity = 0.4
     signUpButton.layer.shadowRadius = 3
